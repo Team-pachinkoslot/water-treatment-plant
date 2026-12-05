@@ -13,6 +13,8 @@ import {
   X,
 } from "lucide-react";
 
+const ICS_LAB_URL = (process.env.NEXT_PUBLIC_ICS_LAB_URL || "https://blackput-public.vercel.app").replace(/\/$/, "");
+
 const links = [
   { href: "/", label: "概要", icon: LayoutDashboard },
   { href: "/labs/water-treatment", label: "演習ラボ", icon: FlaskConical },
@@ -68,7 +70,33 @@ export function Shell({ children }: { children: React.ReactNode }) {
     };
   }, [rules]);
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${path.startsWith("/labs/water-treatment/practice") ? "aqua-gridlab-shell" : ""}`}>
+      {path.startsWith("/labs/water-treatment/practice") ? (
+        <header className="ics-aqua-unified-header">
+          <div className="ics-aqua-unified-header-inner">
+            <a className="ics-aqua-unified-brand" href={`${ICS_LAB_URL}/`} aria-label="ICS Lab ホーム">
+              <span className="ics-aqua-unified-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                  <path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z" />
+                  <path d="m8 12 3 3 5-6" />
+                </svg>
+              </span>
+              <span>ICS Lab<small>社会インフラ防御シミュレーター</small></span>
+            </a>
+            <nav className="ics-aqua-unified-links" aria-label="ICS Lab メインナビゲーション">
+              <a href={`${ICS_LAB_URL}/`}>ホーム</a>
+              <a href={`${ICS_LAB_URL}/labs`}>演習一覧</a>
+              <a href={`${ICS_LAB_URL}/dashboard`}>ダッシュボード</a>
+              <a href={`${ICS_LAB_URL}/guide`}>演習ガイド</a>
+            </nav>
+            <div className="ics-aqua-unified-account">
+              <a className="ics-aqua-unified-account-link" href={`${ICS_LAB_URL}/#ics-login`}>ICS Labでログイン</a>
+              <a className="ics-aqua-unified-account-button" href={`${ICS_LAB_URL}/dashboard`}>アカウント確認</a>
+            </div>
+            <span className="ics-aqua-unified-preview"><i aria-hidden="true" />学習プレビュー</span>
+          </div>
+        </header>
+      ) : (
       <header className={`site-header ${menu ? "is-open" : ""}`}>
         <div className="site-header-inner">
           <Link href="/" className="brand" onClick={() => setMenu(false)}>
@@ -124,6 +152,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
+      )}
       <main id="main-content">{children}</main>
       <footer className="footer">
         <div className="footer-inner">

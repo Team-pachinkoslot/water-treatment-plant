@@ -235,7 +235,11 @@ export function AquaPractice({ enabled, autoStart = false, initialTrack = "red",
 
   const tracks = (practice ? [["blue", "Blue Team(練習)"], ["results", "結果(練習)"]] : [["red", "Red Team"], ["blue", "Blue Team"], ["results", "結果・レポート"]]) as [typeof track, string][];
 
-  return <div className="page aqua-page practice-page">
+  return <div className="page aqua-page practice-page gridlab-aqua">
+    <div className="aqua-gridlab-titlebar">
+      <div><strong>💧 PROJECT AQUA</strong><span> / WATER TREATMENT CYBER RANGE</span></div>
+      <small>● BROWSER SIMULATOR</small>
+    </div>
     {practice && <div className="practice-mode-bar" role="status"><span className="practice-mode-badge">練習モード</span><span>Blueだけの練習です。得点は「練習」として別枠に記録し、合計(100点)と完了判定には加算しません。</span><button type="button" className="text-link" disabled={busy} onClick={endPractice}>練習モードを終了</button></div>}
     <Link className="back-link" href="/labs/water-treatment">← シナリオ概要に戻る</Link>
     <div className="practice-top">
@@ -294,7 +298,6 @@ export function AquaPractice({ enabled, autoStart = false, initialTrack = "red",
           </>}
         </section>} />
         <div className="lab-below">
-        <ReportForm key={`${session.id}-red`} track="red" saved={session.reports.red} enabled={session.completedStages.length === 5} busy={busy} onSave={report => saveReport("red", report)} />
         {blueEnabled && <button className="button primary practice-next" onClick={() => setTrack("blue")}>Blue Teamへ進む →</button>}
         </div>
       </>}
