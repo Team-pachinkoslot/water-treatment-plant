@@ -1,7 +1,6 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
 import { ArrowUp, Lightbulb, Terminal, ChevronRight, CheckCircle2 } from "lucide-react";
-import { AttackVisualization } from "./attack-visualization";
 import { initialTerminal, lessonProgress, terminalLessons, type CommandHint, type TerminalResult, type TerminalState } from "@/lib/scenarios/terminal-lessons";
 
 interface Entry { command: string; output: string; error: boolean }
@@ -14,7 +13,6 @@ export function AquaTerminal({ stageId, terminal = initialTerminal(), busy, exec
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<TerminalResult | null>(null);
   const [phase, setPhase] = useState<"sending" | "processing" | "complete" | "error">("complete");
-  const [sequence, setSequence] = useState(0);
   const [generated, setGenerated] = useState<CommandHint | null>(null);
   const [hintLevel, setHintLevel] = useState(0);
   const [hintLoading, setHintLoading] = useState(false);
@@ -25,7 +23,7 @@ export function AquaTerminal({ stageId, terminal = initialTerminal(), busy, exec
   const disabled = busy || pending || hintLoading;
   async function submit() {
     const value = command.trim(); if (!value || disabled) return;
-    setPending(true); setCommand(""); setHistoryIndex(-1); setPhase("sending"); setSequence(n => n+1);
+    setPending(true); setCommand(""); setHistoryIndex(-1); setPhase("sending");
     setCommands(previous => [...previous, value].slice(-50));
     const began = Date.now();
     const processing = setTimeout(() => setPhase("processing"), 240);
@@ -52,10 +50,6 @@ export function AquaTerminal({ stageId, terminal = initialTerminal(), busy, exec
     finally { setHintLoading(false); }
   }
   return <div className="terminal-workspace">
-    <details className="panel lab-figure" open={figureOpen} onToggle={e => onFigureToggle?.(e.currentTarget.open)}>
-      <summary>現在の操作の図解</summary>
-      <AttackVisualization scene={result?.scene ?? (pending ? lesson.scene : "idle")} phase={phase} title={result?.title} explanation={result?.explanation} sequence={sequence}/>
-    </details>
     <div className="lab-columns is-red">
       <aside className="lab-aside" aria-label="調査の進み具合とヒント">
         <div className="lab-aside-missions">{aside}</div>

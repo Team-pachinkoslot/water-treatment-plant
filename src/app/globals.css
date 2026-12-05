@@ -2855,3 +2855,105 @@ table { font-variant-numeric: tabular-nums; }
   .lab-figure > .operation-visual > :not(.operation-visual-heading):not(.operation-controls):not(.operation-map) { grid-column: 2; }
   .lab-figure > .operation-visual > .operation-steps { margin-top: 0; }
 }
+
+/* GRIDLAB_AQUA_UI_V1 */
+/* Visual presentation only. Original server-side grading, stages, and API are unchanged. */
+.gridlab-aqua { --bg:#080f1e;--header:#111d31;--panel:#14223a;--tile:#061327;--raised:#1d3453;--border:#29405e;--border-strong:#365677;--text:#e8effc;--text-2:#b7c9e5;--muted:#8da7c8;--accent:#39d6c2;--accent-fill:#157d82;--accent-line:#39b6b4;--radius-panel:14px;--radius-control:10px;max-width:1560px;padding:25px 28px 58px;margin:0 auto;color:var(--text);}
+.gridlab-aqua .gridlab-aqua-heading {background:linear-gradient(100deg,#132b46,#101e33);border:1px solid #304663;border-radius:13px;padding:20px 26px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.gridlab-aqua .gridlab-aqua-heading h1 {font-size:clamp(24px,2.8vw,32px);color:#f0f6ff;letter-spacing:.06em;}
+.gridlab-aqua .gridlab-aqua-heading h1 span {color:#42d8c3;}
+.gridlab-aqua .gridlab-aqua-heading small {display:block;font-family:var(--mono);font-size:12px;color:#8fb0d3;letter-spacing:.11em;font-weight:400;}
+.gridlab-aqua .gridlab-aqua-status {display:flex;align-items:center;gap:7px;border:1px solid #385270;border-radius:99px;padding:7px 11px;font-family:var(--mono);font-size:11px;color:#addccf;white-space:nowrap;}
+.gridlab-aqua .gridlab-aqua-status:before {content:'';display:block;background:#39d6c2;width:7px;height:7px;border-radius:50%;}
+.gridlab-aqua .aqua-header {padding:15px 0 7px;}
+.gridlab-aqua .aqua-header h1 {font-size:clamp(20px,2.2vw,27px);}
+.gridlab-aqua .aqua-nav.track-switch {display:flex;gap:10px;margin:16px 0 18px;background:#0c192c;border:1px solid #29405e;border-radius:12px;padding:10px;}
+.gridlab-aqua .aqua-nav.track-switch button {background:#182a43;border:1px solid #304969;border-radius:9px;color:#c2d3ea;padding:12px 20px;flex:1;font-weight:700;}
+.gridlab-aqua .aqua-nav.track-switch button[aria-pressed="true"] {background:#164e63;border-color:#45bfc4;color:#fff;box-shadow:inset 0 -2px 0 #42d8c3;}
+.gridlab-aqua .panel {background:#14223a;border:1px solid #2a405f;border-radius:13px;box-shadow:none;}
+.gridlab-aqua .mission-panel {background:#14223a;border:1px solid #2a405f;}
+.gridlab-aqua .mission-row button {border:1px solid #2c4666;border-radius:9px;background:#101e35;color:#dcecff;}
+.gridlab-aqua .mission-row button[aria-pressed="true"] {background:#1a3d54;border-color:#319ca9;}
+.gridlab-aqua .mission-row .mission-num {color:#59d9ce;}
+.gridlab-aqua .terminal-mission {background:#14223a;border:1px solid #2b425e;border-radius:12px;padding:15px 18px;}
+.gridlab-aqua .terminal-mission h2 {color:#eaf4ff;}
+.gridlab-aqua .practice-progress {background:#15263d;}
+.gridlab-aqua .button.primary {background:#147b85;border-color:#48bdc1;color:#fff;}
+.gridlab-aqua .button.secondary {background:#1b314d;border-color:#385574;color:#f2f6ff;}
+.gridlab-aqua .button.secondary:hover {background:#254368;}
+.gridlab-aqua .terminal-evidence-panel {background:#14223a;}
+.gridlab-aqua .practice-feedback .practice-error {border-color:#d76573;}
+.gridlab-aqua .notice-strip {background:#111d31;border-color:#31435d;}
+.gridlab-aqua .lab-below {margin-top:18px;}
+.gridlab-aqua .back-link {display:inline-block;margin-bottom:8px;color:#a6c9e9;}
+@media(max-width:760px) {.gridlab-aqua {padding:15px 12px 40px;}.gridlab-aqua .gridlab-aqua-heading {padding:15px;flex-wrap:wrap;}.gridlab-aqua .aqua-nav.track-switch {flex-wrap:wrap;}.gridlab-aqua .aqua-nav.track-switch button {min-width:110px;padding:10px;}}
+
+
+/* AQUA_GRIDLAB_HEADER_V2: 練習画面に限定したGRID LAB風ヘッダー */
+.aqua-gridlab-shell .site-header { height:82px;background:#fff;border-bottom:1px solid #dce3e9;backdrop-filter:none;color:#18344e; }
+.aqua-gridlab-shell .site-header-inner {max-width:1500px;padding:0 32px;gap:30px;}
+.aqua-gridlab-shell .brand {color:#20538b;font-weight:800;font-size:21px;letter-spacing:-.02em;}
+.aqua-gridlab-shell .brand-mark {color:#fff;background:#193c5c;border:0;transform:none;border-radius:8px;width:38px;height:40px;}
+.aqua-gridlab-shell .brand-light {color:#20538b;font-weight:800;}
+.aqua-gridlab-shell .brand small {color:#697d90;letter-spacing:.03em;}
+.aqua-gridlab-shell .nav-link {color:#5a6c81;font-weight:700;border-bottom:2px solid transparent;}
+.aqua-gridlab-shell .nav-link:hover {color:#205b9d;}
+.aqua-gridlab-shell .nav-link.active {color:#205b9d;border-bottom-color:#205b9d;}
+.aqua-gridlab-shell .nav-link.active svg {color:#205b9d;}
+.aqua-gridlab-shell .env-status li {border-color:#dce3e9;background:#fff;color:#62748a;}
+.aqua-gridlab-shell .env-status li:not(:last-child) {display:none;}
+.aqua-gridlab-shell .env-status li:last-child {background:#f9fafb;}
+.aqua-gridlab-shell .menu-button {color:#20538b;border-color:#cbd6e0;}
+.aqua-gridlab-shell .gridlab-aqua {padding-top:0;}
+.aqua-gridlab-shell .aqua-gridlab-titlebar {margin:0 -28px 18px;padding:18px 34px;min-height:82px;background:#111e32;border:0;border-bottom:1px solid #293d57;border-radius:0;display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 20px/1.5 var(--sans);color:#d9e9ff;}
+.aqua-gridlab-shell .aqua-gridlab-titlebar strong {color:#42d8c3;font-size:23px;}
+.aqua-gridlab-shell .aqua-gridlab-titlebar span {font-weight:400;color:#99b8dc;}
+.aqua-gridlab-shell .aqua-gridlab-titlebar small {font:12px var(--mono);color:#9abde7;white-space:nowrap;}
+.aqua-gridlab-shell .practice-top .aqua-header,.aqua-gridlab-shell .back-link {display:none;}
+@media (max-width:1100px) {.aqua-gridlab-shell .site-menu {background:#fff;border-color:#dce3e9;}.aqua-gridlab-shell .site-header.is-open .site-menu {color:#18344e;}}
+@media (max-width:760px) {.aqua-gridlab-shell .site-header {height:68px;}.aqua-gridlab-shell .site-header-inner {padding:0 16px;}.aqua-gridlab-shell .aqua-gridlab-titlebar {margin:0 -12px 14px;padding:14px 16px;align-items:flex-start;flex-direction:column;font-size:14px;}.aqua-gridlab-shell .aqua-gridlab-titlebar strong {font-size:19px;}}
+
+
+/* ICS_AQUA_UNIFIED_HEADER_2026 */
+/* Scoped ICS Lab-style header; avoids changing other AQUA pages. */
+.ics-aqua-unified-header {
+  position: sticky; top: 0; z-index: 50;
+  background: #fff; color: #182737;
+  border-bottom: 1px solid #dce3e9;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+.ics-aqua-unified-header-inner {
+  max-width: 1360px; min-height: 94px; margin: 0 auto;
+  padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.ics-aqua-unified-brand {
+  display: flex; align-items: center; flex: 0 0 auto; gap: 12px;
+  color: #205b9d; font-size: 25px; font-weight: 700; line-height: 1.3; letter-spacing: -0.5px;
+}
+.ics-aqua-unified-brand small { display: block; color: #596979; font-size: 11px; font-weight: 400; letter-spacing: 0; margin-top: 5px; }
+.ics-aqua-unified-brand-mark {
+  width: 38px; height: 42px; display: grid; place-items: center;
+  background: #183b5c; color: #fff; border-radius: 9px; flex-shrink: 0;
+}
+.ics-aqua-unified-brand-mark svg { width: 24px; height: 24px; }
+.ics-aqua-unified-links { display: flex; align-items: center; gap: 3px; }
+.ics-aqua-unified-links a { color: #596979; font-size: 14px; font-weight: 600; padding: 10px 12px; white-space: nowrap; border-radius: 5px; }
+.ics-aqua-unified-links a:hover, .ics-aqua-unified-links a:focus-visible { background: #edf3fa; color: #174b81; }
+.ics-aqua-unified-account { display: flex; align-items: center; gap: 10px; }
+.ics-aqua-unified-account-link { color: #24496d; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ics-aqua-unified-account-link:hover { text-decoration: underline; }
+.ics-aqua-unified-account-button { display: inline-flex; white-space: nowrap; padding: 11px 13px; border: 1px solid #c7d5e2; border-radius: 6px; color: #205b9d; background: #fff; font-size: 13px; font-weight: 700; }
+.ics-aqua-unified-account-button:hover { background: #edf3fa; }
+.ics-aqua-unified-preview { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dce3e9; border-radius: 6px; padding: 9px 11px; font-size: 11px; color: #596979; white-space: nowrap; }
+.ics-aqua-unified-preview i { width: 7px; height: 7px; border-radius: 50%; background: #d97706; }
+@media (max-width: 1190px) {
+  .ics-aqua-unified-header-inner { padding: 14px 20px; flex-wrap: wrap; min-height: 80px; }
+  .ics-aqua-unified-preview { display: none; }
+}
+@media (max-width: 760px) {
+  .ics-aqua-unified-header-inner { gap: 10px; }
+  .ics-aqua-unified-brand { font-size: 20px; }
+  .ics-aqua-unified-links { order: 3; width: 100%; overflow-x: auto; }
+  .ics-aqua-unified-links a { font-size: 12px; }
+  .ics-aqua-unified-account-button { display: none; }
+}
